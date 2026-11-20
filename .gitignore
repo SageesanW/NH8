@@ -1,0 +1,26 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.env*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Local files
+.DS_Store
+*.log
+
+# Shared Canons personal-use demo
+*SharedCanonsDemo*
