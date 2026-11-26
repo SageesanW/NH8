@@ -22,14 +22,15 @@ export const letters = {
 export type LocalDemoLetters = {
   N: string;
   H: string;
+  eight?: string;
   bevel: number;
   depthOffset: { x: number; y: number };
 };
 
 export function markGlyphs(demo?: LocalDemoLetters) {
   return (["N", "H", "eight"] as const).map(name => {
-    if (demo && name !== "eight") {
-      return { name, d: demo[name], bevel: demo.bevel, depthOffset: demo.depthOffset };
+    if (demo && (name !== "eight" || demo.eight)) {
+      return { name, d: demo[name]!, bevel: demo.bevel, depthOffset: demo.depthOffset };
     }
     return { name, d: letters[name], bevel, depthOffset };
   });

@@ -24,3 +24,6 @@ dist/
 
 # Shared Canons personal-use demo
 *SharedCanonsDemo*
+
+# Personal-use local typography previews
+.local/

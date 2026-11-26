@@ -1283,6 +1283,8 @@ function __OriginkitBase_ClayRobot({
                 extR = p.contactArm.extension
             }
 
+            joy = Math.max(joy, cue?.joy ?? 0)
+
             let open = 1
             if (blinkAt >= 0) {
                 const b = (clock - blinkAt) / BLINK_S
@@ -1290,6 +1292,8 @@ function __OriginkitBase_ClayRobot({
                 else open = 1 - 0.94 * Math.sin(Math.PI * b)
             }
             if (dropAt >= 0 && !dropDone && clock - dropAt < DROP_S + 0.1) open = 0.12
+
+            open *= cue?.eyeOpen ?? 1
 
             // Matrices.
             const k = p.scale / 100

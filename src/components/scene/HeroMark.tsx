@@ -1,8 +1,9 @@
 "use client";
 
+import { eightPath } from "./fluidEight";
 import { useEffect, useMemo, useRef } from "react";
 import { eightPivot, feet, frame, mark, markY, type WordmarkMotion } from "./composition";
-import { markGlyphs, type LocalDemoLetters } from "./markPaths";
+import { letters, markGlyphs, type LocalDemoLetters } from "./markPaths";
 
 export function HeroMark({ demoLetters, motion }: { demoLetters?: LocalDemoLetters; motion: WordmarkMotion }) {
   const glyphs = useMemo(() => markGlyphs(demoLetters), [demoLetters]);
@@ -32,6 +33,9 @@ export function HeroMark({ demoLetters, motion }: { demoLetters?: LocalDemoLette
         pulse.current.style.scale = String(.65 + motion.pulse * .7);
       }
       canvas!.parentElement!.style.setProperty("--shadow-x", String(100 * (x + (200 + (motion.spread + motion.letters.position.x) / 2) * mark.unit) / frame.width) + "%");
+      if (canvas!.style.visibility !== "visible") {
+        for (const path of canvas!.parentElement!.querySelectorAll("[data-fluid-eight]")) path.setAttribute("d",eightPath(motion.morph));
+      }
       model?.draw();
     }
     let lastDrag = NaN, lastProgress = NaN;
@@ -41,7 +45,7 @@ export function HeroMark({ demoLetters, motion }: { demoLetters?: LocalDemoLette
       }
     });
     present();
-    function lost() { canvas!.style.visibility = "hidden"; }
+    function lost() { canvas!.style.visibility = "hidden"; present(); }
     function restored() { canvas!.style.visibility = "visible"; }
     canvas.addEventListener("webglcontextlost", lost);
     canvas.addEventListener("webglcontextrestored", restored);
@@ -62,14 +66,27 @@ export function HeroMark({ demoLetters, motion }: { demoLetters?: LocalDemoLette
     <div role="img" aria-label="NH8 Labs" className="hero-mark">
       <div className="ground-shadow" aria-hidden="true" style={{ top: `${100 * feet.y / frame.height}%` }} />
       <svg aria-hidden="true" viewBox={`0 0 ${frame.width} ${frame.height}`}>
-        <defs><linearGradient id="enamel" x2=".2" y2="1" gradientUnits="objectBoundingBox">
-          <stop stopColor="#776784" /><stop offset=".2" stopColor="#47235d" /><stop offset=".5" stopColor="#05020a" /><stop offset=".75" stopColor="#7338a0" /><stop offset="1" stopColor="#a020f0" />
-        </linearGradient></defs>
+        <defs>
+          <linearGradient id="enamel" x2=".2" y2="1" gradientUnits="objectBoundingBox">
+            <stop stopColor="#ad9ac6" />
+            <stop offset=".2" stopColor="#58466e" />
+            <stop offset=".5" stopColor="#080910" />
+            <stop offset=".75" stopColor="#785aa6" />
+            <stop offset="1" stopColor="#ae92ce" />
+          </linearGradient>
+          <linearGradient id="sunriseEnamel" x2=".2" y2="1" gradientUnits="objectBoundingBox">
+            <stop stopColor="#ffb58e" />
+            <stop offset=".2" stopColor="#ba5934" />
+            <stop offset=".5" stopColor="#472218" />
+            <stop offset=".75" stopColor="#eb7949" />
+            <stop offset="1" stopColor="#ff925a" />
+          </linearGradient>
+        </defs>
         <g ref={art} transform={`translate(${mark.x} ${markY}) scale(${mark.unit})`}>
         {glyphs.map(({ name, d, bevel, depthOffset }) => (
           <g data-letter={name === "eight" ? undefined : name} ref={name === "eight" ? numeral : undefined} key={name} fillRule="evenodd" strokeWidth={2 * bevel} strokeLinejoin="round">
-            <path transform={`translate(${depthOffset.x} ${depthOffset.y})`} d={d} fill="#24112f" stroke="#533368" />
-            <path transform={`translate(${-depthOffset.x} ${-depthOffset.y})`} d={d} fill="url(#enamel)" stroke="#613377" paintOrder="stroke" />
+            <path data-fluid-eight={name === "eight" && d === letters.eight ? true : undefined} transform={`translate(${depthOffset.x} ${depthOffset.y})`} d={d} fill={name === "eight" ? "#472218" : "#282134"} stroke={name === "eight" ? "#603021" : "#665779"} />
+            <path data-fluid-eight={name === "eight" && d === letters.eight ? true : undefined} transform={`translate(${-depthOffset.x} ${-depthOffset.y})`} d={d} fill={name === "eight" ? "url(#sunriseEnamel)" : "url(#enamel)"} stroke={name === "eight" ? "#ba5934" : "#78638e"} paintOrder="stroke" />
           </g>
         ))}
         </g>

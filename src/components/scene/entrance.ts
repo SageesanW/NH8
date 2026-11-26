@@ -66,7 +66,7 @@ export function sampleEntrance(seconds: number, start: number, opening: boolean)
 }
 
 type BodyPose = Omit<ReturnType<typeof sampleEntrance>, "state"> & { state: EntranceState };
-export type EntrancePose = BodyPose & { arm: ReturnType<typeof leftArmAtGrip> };
+export type EntrancePose = BodyPose & { arm: ReturnType<typeof leftArmAtGrip>; joy?: number; eyeOpen?: number };
 export interface RobotMotionTrack {
   advance(dt: number, reduced: boolean): EntrancePose;
   present(): void;
