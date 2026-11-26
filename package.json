@@ -12,8 +12,9 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "dev:font": "python3 scripts/preview-font.py",
-    "dev:albatross": "python3 scripts/preview-font.py /Users/sagee/Downloads/albatross.zip",
-    "dev:slight": "python3 scripts/preview-font.py /Users/sagee/Downloads/dx-slight-font.zip"
+    "dev:albatross": "next dev --webpack",
+    "dev:slight": "python3 scripts/preview-font.py /Users/sagee/Downloads/dx-slight-font.zip",
+    "font:albatross": "python3 scripts/preview-font.py public/fonts/albatross/Albatross.otf --json-only > src/components/scene/albatross.json"
   },
   "dependencies": {
     "@fontsource/archivo-black": "5.3.0",

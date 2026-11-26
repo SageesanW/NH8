@@ -9,13 +9,11 @@ const adgeo = process.env.NODE_ENV === "development" && process.env.NH8_ADGEO_PR
 if (preview && fs.existsSync(preview)) demoGlyphs = fs.readFileSync(preview, "utf8");
 
 if (process.env.NODE_ENV !== "production" && !demoGlyphs) {
+  // Optional local trials only. The default Albatross geometry is committed
+  // in src/components/scene/albatross.json and works in production.
   const candidates = [
     process.env.NH8_FONT_ZIP,
     process.env.NH8_FONT_PATH,
-    "/Users/sagee/Downloads/albatross.zip",
-    "/Users/sagee/Downloads/dx-slight-font.zip",
-    "/Users/sagee/Downloads/dx-slight.zip",
-    "/Users/sagee/Downloads/shared-canons-font.zip",
   ].filter(Boolean) as string[];
 
   const fontSource = candidates.find(p => fs.existsSync(p));

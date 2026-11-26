@@ -12,7 +12,7 @@ The landscape backdrop has been replaced by a solid space-black studio surface w
 
 The eye smile reuses the original `eyeSD` joy expression. The only additional renderer channel forwards an optional pose joy value. The hero reuses the foot-based rig and gait. Its orange mesh now deforms continuously during rotation, with the contact point sampled from the moving bevel. The hero’s layout edge calculation accounts for the offset framing on short landscape screens.
 
-The public header uses the same production-safe letter outlines as the hero. The approved Coastal Change N/H trial is available through the local preview documented below. A suitable license is still required for its commercial production use. Its trial numeral is a license notice, so the independent orange 8 remains the custom geometry.
+The header and hero use Albatross N/H outlines generated from the bundled SIL OFL font. The independent orange 8 retains its custom morph geometry. Earlier local typography trials below are historical.
 
 ## Current verification
 
@@ -145,3 +145,13 @@ Services selects the row nearest 47% of viewport height. Desktop pointer hover t
 The existing arm, head and happy-eye controls supply the poses. The optional `EntrancePose.eyeOpen` channel scales the original renderer's eye height for the AI expression. Hero contact, fluid infinity morph and drag continue through their existing controller. Reduced motion skips the timed gestures and presents a settled full-head pose. Offscreen canvases retain their existing pause behavior.
 
 Verification passed TypeScript, lint and production build. Chrome browser checks covered 1440×900, 820×1180, 390×844, 844×390 and 320×640. Recorded WebGL uniforms confirmed two waves and all four service gestures, including wider AI eyes; revisits did not replay them. Reduced motion, hero reverse scrubbing and rendered contact were checked. Maximum sampled hero hand error remained below 0.14 CSS pixels. Physical mobile devices remain unverified.
+
+## Albatross production wordmark (current)
+
+The current header and hero both use Albatross N/H, including production builds. The source is `public/fonts/albatross/Albatross.otf`; its original license is bundled in `public/fonts/albatross/OFL.txt`. Generated vector paths and their bevel calibration live in `src/components/scene/albatross.json`, imported by `markPaths.ts`. The original custom 8, centered pivot, morph and grip remain unchanged. Each glyph retains separate extrusion controls.
+
+Run `npm run font:albatross` after deliberately replacing the font file to regenerate N/H outlines (Python 3 and FontTools required only for regeneration). Commit the JSON, font and license together. Normal development and Vercel builds need neither Python nor any Downloads files. Historical font trials remain opt-in through the preview environment variables and are excluded from production.
+
+The Albatross layout uses the existing local trial calibration: 121 design units of letter width, 138 of height, a 15-unit N–H gap and 1.2-unit bevel. The 8's geometry-dependent grip and floor anchor are unchanged.
+
+Albatross production verification passed TypeScript, lint and build. Desktop (1440×900) and mobile (390×844) Chrome checks confirmed exact Albatross N/H paths in both header and hero, real WebGL rendering, reverse scrubbing, infinity morph, drag and section reactions. Maximum sampled hand contact error was 0.065 CSS pixels.
